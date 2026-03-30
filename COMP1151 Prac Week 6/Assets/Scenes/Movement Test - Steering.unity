@@ -318,6 +318,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &423997592
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 423997593}
+  - component: {fileID: 423997594}
+  m_Layer: 0
+  m_Name: InputGizmo (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &423997593
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423997592}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6.261735, y: 2.7790043, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1644706417}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &423997594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423997592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca10b5dcaa6cb4b31b9157f0364a8ef4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputGizmo
+  inputActionAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  mapName: Player
+  actionName: Drive
+  size: 1
+  color: {r: 0, g: 1, b: 0, a: 1}
+  axisDirection: 1
+  space: 0
 --- !u!1 &588190820
 GameObject:
   m_ObjectHideFlags: 0
@@ -622,7 +673,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InputGizmo
   inputActionAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   mapName: Player
-  actionName: Move
+  actionName: Steer
   size: 1
   color: {r: 0, g: 1, b: 0, a: 1}
   axisDirection: 0
@@ -635,12 +686,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1183487863}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.29202, y: -0.21439, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4.023445, y: 0.4710945, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1644706417}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1185303848
 GameObject:
@@ -1078,6 +1129,7 @@ GameObject:
   - component: {fileID: 1644706416}
   - component: {fileID: 1644706419}
   - component: {fileID: 1644706418}
+  - component: {fileID: 1644706420}
   m_Layer: 0
   m_Name: tankBlue_0
   m_TagString: Untagged
@@ -1156,7 +1208,9 @@ Transform:
   m_LocalPosition: {x: -2.731425, y: -0.68548447, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 423997593}
+  - {fileID: 1183487865}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1644706418
@@ -1174,7 +1228,7 @@ MonoBehaviour:
   _data:
     _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
     _objectReferences:
-    - {fileID: 11400000, guid: 669e0b571f4a14be19678c3f1af91682, type: 2}
+    - {fileID: 11400000, guid: 0d0a1f98638f2a14abb3f40a009d61a9, type: 2}
 --- !u!114 &1644706419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1191,6 +1245,25 @@ MonoBehaviour:
     _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"speed","value":{"$content":10.0,"$type":"System.Single"},"typeHandle":{"Identification":"System.Single,
       mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
     _objectReferences: []
+--- !u!114 &1644706420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644706415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca10b5dcaa6cb4b31b9157f0364a8ef4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputGizmo
+  inputActionAsset: {fileID: 0}
+  mapName: 
+  actionName: 
+  size: 1
+  color: {r: 0, g: 1, b: 0, a: 1}
+  axisDirection: 0
+  space: 0
 --- !u!1 &1678584265
 GameObject:
   m_ObjectHideFlags: 0
@@ -2172,4 +2245,3 @@ SceneRoots:
   - {fileID: 794175219}
   - {fileID: 1255705283}
   - {fileID: 1289444310}
-  - {fileID: 1183487865}
